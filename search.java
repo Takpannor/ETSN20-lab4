@@ -3,6 +3,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 
 public class search {
@@ -11,7 +12,7 @@ public class search {
 	public static List<String> MatchLines(String content, String pattern)
 	{
 
-		String[] lines = content.split("\n");
+		List<String> lines = content.lines().collect(Collectors.toList());
 
 		List<String> matchedLines = new ArrayList<>();
 
@@ -31,8 +32,8 @@ public class search {
 	
 		// See if we have the correct number of input parameters
 		if (args.length != 2) {
-		    System.out.println ("You must provide 2 arguments, a pattern and a file");
-		    System.exit (-1);
+		    System.err.println ("You must provide 2 arguments, a pattern and a file");
+		    System.exit(1);
 		}
 
 
@@ -47,8 +48,8 @@ public class search {
 		}
 		catch (IOException e) 
 		{
-			System.out.println("The file could not be read");
-		    System.exit (-1);
+			System.err.println("The file could not be read");
+		    System.exit(1);
 		}
 		
 		List<String> lines = MatchLines(content, pattern);
